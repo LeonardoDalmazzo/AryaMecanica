@@ -6,6 +6,28 @@ Todas as mudancas relevantes deste projeto sao registradas neste arquivo. O proj
 
 - Nenhuma mudanca versionada.
 
+## v1.6.1 - 2026-10-07
+
+### Metadados
+
+- Estado: pacote preparado para deploy; release em `main` ainda nao publicada.
+- Artefato: `deploy/aryamecanica-site-hostgator-v1.6.1.zip`.
+
+### Correcoes
+
+- Declara URLs canonicas proprias para a pagina inicial e a pagina de marcas, alinhadas ao sitemap.
+- Redireciona permanentemente HTTP, dominio com `www` e acessos explicitos a `/index.html` para as URLs preferidas, preservando parametros.
+- Padroniza os links internos para a pagina inicial sem `index.html`, mantendo as ancoras de navegacao.
+
+### Documentacao
+
+- Orienta a publicacao do `.htaccess`, a verificacao das URLs e a validacao da correcao no Google Search Console.
+
+### Empacotamento
+
+- Gera pacote completo com a correcao de SEO, `robots.txt`, sitemap e pagina de marcas.
+- Mantem as referencias de cache de CSS e JavaScript, pois esses assets nao foram alterados.
+
 ## v1.6.0 - 2026-09-25
 
 ### Metadados
