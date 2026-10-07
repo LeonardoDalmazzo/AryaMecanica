@@ -6,6 +6,23 @@ Todas as mudancas relevantes deste projeto sao registradas neste arquivo. O proj
 
 - Nenhuma mudanca versionada.
 
+## v1.6.2 - 2026-10-07
+
+### Metadados
+
+- Estado: pacote preparado para deploy; release em `main` ainda nao publicada.
+- Artefato: `deploy/aryamecanica-site-hostgator-v1.6.2.zip`.
+
+### Correcoes
+
+- Remove os links de Marcas do cabecalho, rodape e menu mobile da pagina inicial e da pagina de marcas.
+- Preserva `marcas.html` como landing page de campanha acessivel por link direto, sem destaque na navegacao do site.
+
+### Empacotamento
+
+- Gera pacote completo com a navegacao atualizada e a landing page de marcas preservada.
+- Mantem as referencias de cache de CSS e JavaScript, pois esses assets nao foram alterados.
+
 ## v1.6.1 - 2026-10-07
 
 ### Metadados
