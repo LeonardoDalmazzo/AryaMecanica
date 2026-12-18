@@ -4,7 +4,10 @@ Todas as mudancas relevantes deste projeto sao registradas neste arquivo. O proj
 
 ## Nao publicado
 
-- Nenhuma mudanca versionada.
+- Reformula a Home e a campanha de marcas com componentes compartilhados, identidade industrial e conteúdo acessível sem JavaScript.
+- Centraliza contatos e serviços, adiciona mensagens contextuais e eventos locais e preserva as rotas públicas e o formulário PHP.
+- Adiciona mídia responsiva, vídeo sob demanda, fontes locais, alternativas de ícones e validação multirresolução.
+- Atualiza o empacotador e registra resultados e capturas em [docs/validacao.md](docs/validacao.md).
 
 ## v1.6.2 - 2026-10-07
 
