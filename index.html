@@ -95,7 +95,7 @@
             <a class="button button--outline" href="#servicos">Ver serviços <i data-lucide="arrow-down" aria-hidden="true"></i></a>
           </div>
         </div>
-        <div class="showcase" aria-label="Destaques da Aryá" role="group">
+        <div class="showcase" id="motocicletas" aria-label="Motocicletas em destaque" aria-roledescription="carrossel" role="group">
           <div class="showcase__panel showcase__bike" data-slide>
             <img src="assets/images/r1-820.webp" width="1640" height="1219"
               srcset="assets/images/r1-540.webp 540w, assets/images/r1-820.webp 820w, assets/images/r1-1200.webp 1200w, assets/images/r1-1640.webp 1640w" sizes="(min-width: 48rem) min(52vw, 60rem), 88vw"
@@ -116,9 +116,14 @@
         </div>
         <div class="hero__rail">
           <a class="explore" href="#trabalho"><i data-lucide="arrow-down-right" aria-hidden="true"></i>Nosso trabalho</a>
-          <div class="controls" data-hero-controls hidden>
+          <div class="controls" role="group" aria-label="Controles do carrossel" data-hero-controls hidden>
             <span class="sr-only" aria-live="polite" data-description></span>
-            <span class="count" aria-hidden="true"><b data-hero-current>01</b><span class="meter"></span>03</span>
+            <span class="count" aria-hidden="true">
+              <b data-hero-current>01</b><span class="meter"><span data-hero-progress></span></span>03
+            </span>
+            <button class="icon-button playback" type="button" data-hero-toggle aria-controls="motocicletas" aria-label="Iniciar reprodução automática">
+              <i data-lucide="play" aria-hidden="true"></i><i data-lucide="pause" aria-hidden="true"></i>
+            </button>
             <button class="icon-button" type="button" data-hero-prev aria-label="Destaque anterior"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
             <button class="icon-button" type="button" data-hero-next aria-label="Próximo destaque"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
           </div>
