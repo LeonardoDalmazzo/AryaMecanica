@@ -1,0 +1,83 @@
+@import url("hero.css") layer(pages);
+@layer pages {
+  @media (scripting: enabled) {
+    [data-defer-images] img { display: none; }
+  }
+  .services { background: var(--panel); }
+  .service-photo { position: relative; margin-top: var(--s8); }
+  .service-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.95;
+    object-fit: cover;
+    filter: saturate(.68);
+    transition: opacity var(--fast);
+  }
+  .service-photo figcaption {
+    display: flex;
+    gap: var(--s3);
+    align-items: center;
+    font-size: var(--small);
+    margin-top: var(--s3);
+    color: var(--secondary);
+  }
+  .service-photo figcaption::before { content: ""; width: var(--s6); height: 2px; background: var(--accent); }
+  .services summary { font-size: clamp(1.125rem, 1.85vw, 2rem); }
+  .services .index { min-width: 1.5rem; }
+  .service__body { padding-left: calc(1.5rem + var(--s3)); }
+  .service__body .text-link { margin-top: var(--s2); }
+  .work { background: var(--ice); color: var(--carbon); }
+  .work__intro, .photos { display: grid; }
+  .work__intro { gap: var(--s5); margin-bottom: var(--s8); }
+  .work__intro p:last-child { max-width: 43ch; }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .photos a { position: relative; overflow: clip; aspect-ratio: 1; background: var(--metal); }
+  .photos a:is(:first-child, :last-child) { grid-column: 1 / -1; aspect-ratio: 1.65; }
+  .photos img { width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease-out); }
+  .photos a:is(:hover, :focus-visible) img { transform: scale(1.045); }
+  .photos [data-lucide] {
+    position: absolute;
+    bottom: var(--s3);
+    right: var(--s3);
+    color: var(--white);
+    background: var(--scrim);
+    padding: var(--s2);
+    width: var(--s8);
+    height: var(--s8);
+    border-radius: var(--circle);
+  }
+  .lightbox, .video__inner { padding: var(--s3); }
+  .lightbox__bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--s3); }
+  .lightbox b { color: var(--accent); }
+  .lightbox img, .video__inner video { width: 100%; max-height: 60dvh; object-fit: contain; }
+  .lightbox figcaption, .video__inner p { padding: var(--s3); text-align: center; font-size: var(--label); }
+  .lightbox .controls { justify-content: center; }
+  .video__inner .icon-button { display: flex; margin: 0 0 var(--s3) auto; }
+  .about { background: var(--raised); display: grid; }
+  .about__media { position: relative; display: grid; place-items: center; }
+  @media (width < 56rem) {
+    .about__media { height: max(17rem, 100vw * 924 / 1640); }
+  }
+  .about__media > img { width: 100%; height: 100%; object-fit: cover; min-height: 17rem; }
+  .about__media > .button { position: absolute; bottom: var(--s6); }
+  .about__media small { color: var(--secondary); }
+  .about__copy { padding-inline: var(--gutter); }
+  .about__copy > p:not(.kicker) { max-width: var(--text-width); margin-top: var(--s5); color: var(--secondary); }
+  .about__copy .text-link { margin-top: var(--s6); }
+  @media (min-width: 48rem) {
+    .service__body { padding-left: var(--s12); }
+    .work__intro { grid-template-columns: 1.2fr 1fr; align-items: end; margin-bottom: var(--s12); }
+    .work__intro p:last-child { justify-self: end; }
+    .photos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+    .photos a, .photos a:is(:first-child, :last-child) { aspect-ratio: auto; height: clamp(12rem, 19vw, 22rem); }
+    .photos a:is(:first-child, :last-child) { grid-column: span 2; }
+    .photos [data-lucide] { padding: var(--s3); width: var(--touch); height: var(--touch); }
+  }
+  @media (min-width: 56rem) {
+    .services__intro { align-self: start; position: sticky; top: calc(var(--header-height) + var(--s8)); }
+    .service-photo img { aspect-ratio: 1.38; }
+    .about { grid-template-columns: 1fr 1fr; }
+    .about__media > img { position: absolute; }
+    .about__copy { padding-left: var(--gap); padding-right: max(var(--gutter), (100vw - var(--container)) / 2); }
+  }
+}

@@ -1,0 +1,10 @@
+@keyframes enter {
+  from { opacity: 0; transform: translateY(.7rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  dialog[open], details[open] > :not(summary), .showcase__panel.is-entering { animation: enter var(--transition); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
