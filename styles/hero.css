@@ -51,18 +51,55 @@
   position: absolute;
   width: 98%;
   isolation: isolate;
+  translate: var(--motorcycle-offset-x, 0%) calc(var(--anchor-y, 0%) + var(--motorcycle-offset-y, 0%));
+  scale: var(--motorcycle-scale, none);
+}
+.showcase__bike--ktm {
+  --motorcycle-offset-y: 1.5%;
+  --motorcycle-shadow-width: 102%;
+  --front-contact: 14% 94.5%;
+  --rear-contact: 76% 86%;
+}
+.showcase__bike--tmax {
+  --motorcycle-offset-y: 10.5%;
+  --motorcycle-shadow-angle: 0deg;
+  --motorcycle-shadow-opacity: .88;
+  --front-contact: 15.4% 91.3%;
+  --rear-contact: 84.2% 91.3%;
 }
 .showcase__panel img { width: 100%; }
 .showcase__bike::before {
-  inset: 77% -4% -7%;
+  --shadow-edge: calc((100% - var(--motorcycle-shadow-width, 108%)) / 2);
+  inset: 77% var(--shadow-edge) -7%;
+  opacity: var(--motorcycle-shadow-opacity, 1);
   background: radial-gradient(ellipse at center, #000 22%, transparent 68%);
-  transform: skewY(-5deg);
+  transform: skewY(var(--motorcycle-shadow-angle, -5deg));
+}
+.showcase__bike--ktm::after, .showcase__bike--tmax::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -5%; /* Espaço para a sombra além dos pneus. */
+  background:
+    radial-gradient(ellipse 13% 3% at var(--front-contact), black 20%, transparent),
+    radial-gradient(ellipse 13% 3% at var(--rear-contact), black 20%, transparent);
 }
 .showcase__bike img { filter: drop-shadow(0 .8rem .75rem rgb(0 0 0 / .65)); }
-.showcase__photo img {
-  aspect-ratio: 1.58;
-  object-fit: cover;
-  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+@media (prefers-reduced-motion: no-preference) {
+  .showcase[data-navigated] .showcase__panel {
+    --bike-motion: 640ms cubic-bezier(.32, 0, .18, 1);
+    transition: opacity var(--bike-motion), transform var(--bike-motion), display var(--bike-motion) allow-discrete;
+  }
+  .showcase__panel[hidden] {
+    opacity: 0;
+    transform: translateX(-2%) scale(.98);
+  }
+  @starting-style {
+    .showcase[data-navigated] .showcase__panel:not([hidden]) {
+      opacity: 0;
+      transform: translateX(2%) scale(.97);
+    }
+  }
 }
 .hero__rail {
   position: relative;
@@ -170,8 +207,7 @@
     inset: -40% -3% -33% 19%;
     mask-image: linear-gradient(black 45%, transparent 86%);
   }
-  .showcase__panel { width: 112%; right: -8%; top: 50%; translate: 0 -51%; }
-  .showcase__photo { width: 106%; }
+  .showcase__panel { width: 112%; right: -8%; top: 50%; --anchor-y: -51%; }
   .hero__rail { grid-column: 1 / -1; }
   .hero__rail .controls { gap: var(--s3); }
   .explore { letter-spacing: var(--caps); }
