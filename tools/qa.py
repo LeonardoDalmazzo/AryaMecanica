@@ -37,6 +37,9 @@ def verificar_layout(pagina, largura, destino=None):
         const header = document.querySelector('.masthead').getBoundingClientRect();
         if (menu.height && Math.abs(menu.top + menu.height / 2 - header.top - header.height / 2) > 2)
             erros.push('Menu desalinhado');
+        const controles = document.querySelector('[data-hero-controls]');
+        if (controles && controles.offsetHeight > controles.querySelector('button').offsetHeight)
+            erros.push('Quebra de linha nos controles do carrossel');
         const faixa = document.querySelector('.strip__rail')?.getBoundingClientRect();
         if (faixa && faixa.right < innerWidth) erros.push('Faixa incompleta');
         for (const img of document.images) {
@@ -153,6 +156,36 @@ def verificar_formulario(pagina):
     expect(pagina.locator("[data-form-status]")).to_contain_text("Resposta simulada")
 
 
+def verificar_autoplay(pagina):
+    botao = pagina.locator("[data-hero-toggle]")
+    numero = pagina.locator("[data-hero-current]")
+    barra = pagina.locator("[data-hero-progress]")
+    # A suíte usa movimento reduzido. Só a ativação explícita inicia o ciclo.
+    pagina.mouse.move(0, 0)
+    expect(botao).to_have_accessible_name("Iniciar reprodução automática")
+    assert barra.evaluate("e => e.getAnimations()[0].playState === 'paused'")
+    botao.press("Enter")
+    expect(botao).to_have_accessible_name("Pausar reprodução automática")
+    for esperado in ("02", "03", "01"):
+        pagina.wait_for_function("""() => {
+            const [relogio] = document.querySelector('[data-hero-progress]').getAnimations();
+            return relogio.playState === 'running' && relogio.currentTime > 0;
+        }""")
+        # Avança o relógio real da barra sem aguardar cinco segundos por teste.
+        barra.evaluate("e => e.getAnimations()[0].finish()")
+        expect(numero).to_have_text(esperado)
+    botao.press("Space")
+    botao.press("ArrowLeft")
+    expect(numero).to_have_text("03")
+    botao.press("ArrowRight")
+    expect(numero).to_have_text("01")
+    expect(botao).to_be_focused()
+    assert barra.evaluate("""e => {
+        const clocks = e.getAnimations();
+        return clocks.length === 1 && clocks[0].playState === 'paused' && clocks[0].currentTime === 0;
+    }""")
+
+
 def verificar_home(pagina, largura):
     pagina.set_viewport_size({"width": largura, "height": TELAS[largura]})
     pagina.evaluate("""() => {
@@ -172,6 +205,7 @@ def verificar_home(pagina, largura):
         pagina.locator(f"[data-hero-{acao}]").click()
         expect(pagina.locator("[data-hero-current]")).to_contain_text(numero)
 
+    verificar_autoplay(pagina)
     mensagens = set()
     for grupo in ('#servicos details[name="services"]', "#duvidas details"):
         itens = pagina.locator(grupo).all()
