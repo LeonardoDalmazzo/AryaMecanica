@@ -26,6 +26,8 @@ $itensPublicacao = @(
     'enviar-contato.php'
     '.htaccess'
     'aryamecanica files'
+    'assets'
+    'styles'
 )
 
 $entradasObrigatorias = @(
@@ -53,6 +55,17 @@ $entradasObrigatorias = @(
     'aryamecanica files/Ar3.jpg'
     'aryamecanica files/Ar4.jpg'
     'aryamecanica files/pngwing.com (13).png'
+    'assets/fonts/anton.woff2'
+    'assets/fonts/manrope.woff2'
+    'assets/arya-192.webp'
+    'assets/lucide.svg'
+    'assets/images/r1-820.webp'
+    'assets/videos/oficina.mp4'
+    'styles/home.css'
+    'styles/tokens.css'
+    'scripts/home.js'
+    'scripts/core/icons.js'
+    'scripts/components/navigation.js'
 )
 
 foreach ($item in $itensPublicacao) {
@@ -86,6 +99,19 @@ try {
     }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
+    # Somente modulos de runtime. O gerador PowerShell nao deve ficar na raiz publica.
+    $arquivoZip = [System.IO.Compression.ZipFile]::Open($destinoTemporario, 'Update')
+    try {
+        foreach ($modulo in Get-ChildItem -LiteralPath $PSScriptRoot -Recurse -File -Filter '*.js') {
+            $nome = $modulo.FullName.Substring($raizProjeto.Length + 1).Replace('\', '/')
+            [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($arquivoZip, $modulo.FullName, $nome)
+            $entradasObrigatorias += $nome
+        }
+    }
+    finally {
+        $arquivoZip.Dispose()
+    }
+
     $arquivoZip = [System.IO.Compression.ZipFile]::OpenRead($destinoTemporario)
 
     try {
