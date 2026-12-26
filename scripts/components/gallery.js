@@ -1,4 +1,4 @@
-import { emit } from '../core/events.js';
+import { emit } from '../core/events.js?v=2.0.0';
 
 export class Gallery {
   constructor(dialog) {

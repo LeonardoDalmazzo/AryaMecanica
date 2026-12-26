@@ -1,4 +1,4 @@
-@import url("hero.css") layer(pages);
+@import url("hero.css?v=2.0.0") layer(pages);
 @layer pages {
   @media (scripting: enabled) {
     [data-defer-images] img { display: none; }

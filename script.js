@@ -1,7 +1,7 @@
-import { Navigation } from './scripts/components/navigation.js';
-import { initContactForm } from './scripts/components/contact.js';
-import { initIcons } from './scripts/core/icons.js';
-import { initEvents } from './scripts/core/events.js';
+import { Navigation } from './scripts/components/navigation.js?v=2.0.0';
+import { initContactForm } from './scripts/components/contact.js?v=2.0.0';
+import { initIcons } from './scripts/core/icons.js?v=2.0.0';
+import { initEvents } from './scripts/core/events.js?v=2.0.0';
 
 initIcons();
 new Navigation(document.querySelector('.masthead'));

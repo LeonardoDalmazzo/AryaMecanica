@@ -1,4 +1,4 @@
-import { Autoplay } from './autoplay.js';
+import { Autoplay } from './autoplay.js?v=2.0.0';
 
 const timing = { dwell: 5000, transition: 800 };
 const swipeDistance = 40;

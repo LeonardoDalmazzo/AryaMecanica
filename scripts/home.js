@@ -1,5 +1,5 @@
-import { Gallery } from './components/gallery.js';
-import { Showcase } from './components/showcase.js';
+import { Gallery } from './components/gallery.js?v=2.0.0';
+import { Showcase } from './components/showcase.js?v=2.0.0';
 
 function initServices() {
   const group = document.querySelector('[data-services]');
