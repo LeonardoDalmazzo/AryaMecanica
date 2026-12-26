@@ -1,0 +1,35 @@
+<footer class="footer" id="rodape" data-placement="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__identity">
+        <a href="${root}#home" class="brand" aria-label="Aryá Mecânica, página inicial">$logo</a>
+        <p>Oficina independente de motocicletas e scooters na Zona Norte de $city.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <strong>Navegue</strong>
+        <a href="${root}#servicos">Serviços</a>
+        <a href="${root}#trabalho">Nosso trabalho</a>
+        <a href="${root}#quem-somos">A oficina</a>
+        <a href="#duvidas">Dúvidas frequentes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <nav aria-label="Serviços">
+        <strong>Serviços</strong>
+$serviceLinks
+      </nav>
+      <div>
+        <strong>Atendimento</strong>
+        <a href="tel:+$phone">$formatted</a>
+        <a href="mailto:$email">$email</a>
+        <a href="$schedule" data-schedule data-cta-label="Agendar pelo WhatsApp">Agendar pelo WhatsApp <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="footer__networks">
+$networks
+    </div>
+    <div class="footer__base">
+      <small>© <span data-year>$year</span> $name. Todos os direitos reservados.</small>
+      <a href="#conteudo">Voltar ao topo <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>

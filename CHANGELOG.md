@@ -2,9 +2,25 @@
 
 Todas as mudancas relevantes deste projeto sao registradas neste arquivo. O projeto usa SemVer, e os commits de cada versao ficam agrupados por tipo de Conventional Commit, do mais recente para o mais antigo.
 
-## Nao publicado
+## v2.0.0 - 2026-12-26
 
-- Nenhuma mudanca versionada.
+### Metadados
+
+- Estado: pacote preparado; publicação na HostGator pendente.
+- Artefato: `deploy/aryamecanica-site-hostgator-v2.0.0.zip`.
+
+### Funcionalidades
+
+- Reformula a Home e a campanha de marcas com identidade industrial responsiva, componentes compartilhados e conteúdo acessível sem JavaScript.
+- Adiciona destaques da Yamaha R1, KTM 990 Adventure e Yamaha TMAX com reprodução automática, barra de progresso e navegação por teclado.
+- Centraliza contatos e serviços, adiciona mensagens contextuais e eventos locais e preserva as rotas públicas e o formulário PHP.
+- Adiciona mídia responsiva, vídeo sob demanda, fontes locais e alternativas de ícones.
+
+### Empacotamento
+
+- Inclui os módulos JavaScript, estilos, fontes e recursos de exibição no pacote da HostGator.
+- Atualiza as referências de cache dos estilos e módulos para `v2.0.0`.
+- Registra resultados e capturas da validação multirresolução em [docs/validacao.md](docs/validacao.md).
 
 ## v1.6.2 - 2026-10-07
 

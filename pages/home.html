@@ -1,0 +1,127 @@
+<section class="hero" id="home" aria-labelledby="hero-title" data-placement="hero">
+  <div class="shell hero__inner">
+    <div class="hero__copy">
+      <p class="kicker">Aryá Mecânica <span class="divider">/</span> São Paulo, SP</p>
+      <h1 id="hero-title">Precisão em<br><span>cada detalhe.</span></h1>
+      <p class="lead">Mecânica especializada em motocicletas de média e alta cilindrada e scooters na Freguesia do Ó.</p>
+      <div class="actions">
+        <a class="button" href="$schedule" data-schedule data-cta-label="Agendar pelo WhatsApp">
+          <i data-lucide="message-circle" aria-hidden="true"></i>Agendar pelo WhatsApp
+        </a>
+        <a class="button button--outline" href="#servicos">Ver serviços <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="showcase" id="motocicletas" aria-label="Motocicletas em destaque" aria-roledescription="carrossel" role="group">
+      <div class="showcase__panel showcase__bike" data-slide>
+        <img src="assets/images/r1-820.webp" width="1640" height="1219"
+          srcset="$bikeSet" sizes="$bikeSizes"
+          alt="Yamaha R1 grafite em vista lateral" fetchpriority="high">
+      </div>
+      <div class="showcase__panel showcase__bike showcase__bike--ktm" data-slide hidden>
+        <img src="assets/images/ktm-990-adventure-820.webp" width="1640" height="1182"
+          srcset="assets/images/ktm-990-adventure-540.webp 540w, assets/images/ktm-990-adventure-820.webp 820w,
+                  assets/images/ktm-990-adventure-1200.webp 1200w, assets/images/ktm-990-adventure-1640.webp 1640w"
+          sizes="$bikeSizes" alt="KTM 990 Adventure com baús e bagagem de viagem"
+          loading="lazy" decoding="async" fetchpriority="low">
+      </div>
+      <div class="showcase__panel showcase__bike showcase__bike--tmax" data-slide hidden>
+        <img src="assets/images/yamaha-tmax.svg" width="1200" height="720"
+          alt="Desenho técnico da Yamaha TMAX em vista lateral"
+          loading="lazy" decoding="async" fetchpriority="low">
+      </div>
+    </div>
+    <div class="hero__rail">
+      <a class="explore" href="#trabalho"><i data-lucide="arrow-down-right" aria-hidden="true"></i>Nosso trabalho</a>
+      <div class="controls" role="group" aria-label="Controles do carrossel" data-hero-controls hidden>
+        <span class="sr-only" aria-live="polite" data-description></span>
+        <span class="count" aria-hidden="true">
+          <b data-hero-current>01</b><span class="meter"><span data-hero-progress></span></span>03
+        </span>
+        <button class="icon-button playback" type="button" data-hero-toggle aria-controls="motocicletas" aria-label="Iniciar reprodução automática">
+          <i data-lucide="play" aria-hidden="true"></i><i data-lucide="pause" aria-hidden="true"></i>
+        </button>
+        <button class="icon-button" type="button" data-hero-prev aria-label="Destaque anterior"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+        <button class="icon-button" type="button" data-hero-next aria-label="Próximo destaque"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip__rail">
+    $strip
+    $strip
+  </div>
+</div>
+
+<section class="section services" id="servicos" aria-labelledby="services-title">
+  <div class="shell split">
+    <div class="services__intro">
+      <p class="kicker">O que fazemos</p>
+      <h2 id="services-title">Serviços<span>.</span></h2>
+      <figure class="service-photo">
+        <img src="$firstPhoto" srcset="$firstSet" sizes="(min-width: 56rem) 39vw, 90vw" width="915" height="539" loading="lazy" decoding="async" alt="" data-service-image>
+        <figcaption data-service-caption>$firstCaption</figcaption>
+      </figure>
+    </div>
+    <div class="disclosures" data-services>
+$services
+    </div>
+  </div>
+</section>
+
+<section class="section work" id="trabalho" aria-labelledby="work-title">
+  <div class="shell">
+    <div class="work__intro">
+      <div>
+        <p class="kicker">Na bancada</p>
+        <h2 id="work-title">Nosso trabalho<span>.</span></h2>
+      </div>
+      <p>Da medição dos fluidos à montagem, você acompanha o serviço na sua moto em vídeos enviados pelo canal que escolher.</p>
+    </div>
+    <div class="photos" data-defer-images>
+$photos
+    </div>
+    <dialog data-gallery aria-label="Fotos ampliadas da oficina">
+      <div class="lightbox">
+        <div class="lightbox__bar">
+          <span><b data-current>01</b> / 06</span>
+          <button type="button" class="icon-button" data-close aria-label="Fechar imagem"><i data-lucide="x" aria-hidden="true"></i></button>
+        </div>
+        <figure>
+          <img src="assets/images/triumph-915.webp" width="915" height="539" alt="" loading="lazy">
+          <figcaption aria-live="polite"></figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="icon-button" data-prev aria-label="Imagem anterior"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+          <button type="button" class="icon-button" data-next aria-label="Próxima imagem"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<section id="quem-somos" class="about" aria-labelledby="about-title">
+  <div class="about__media" data-defer-images>
+    <img src="assets/images/oficina-1080.webp" srcset="assets/images/oficina-640.webp 640w, assets/images/oficina-1080.webp 1080w, assets/images/oficina-1640.webp 1640w"
+      sizes="(min-width: 64rem) 50vw, 100vw" width="1640" height="924" loading="lazy"
+      alt="Interior da oficina com elevadores lado a lado, bancadas e painéis de ferramentas">
+    <a class="button button--dark" href="assets/videos/oficina.mp4" data-play>
+      <i data-lucide="play" aria-hidden="true"></i>Ver a oficina em vídeo <small>01:16</small>
+    </a>
+    <dialog data-video aria-label="Vídeo da oficina">
+      <div class="video__inner">
+        <button type="button" class="icon-button" aria-label="Fechar vídeo" data-stop><i data-lucide="x" aria-hidden="true"></i></button>
+        <video controls playsinline muted preload="none" width="960" height="540" aria-label="Bancadas e trabalho na oficina"></video>
+        <p>Tour pela oficina e registro do trabalho manual em uma motocicleta no elevador. Vídeo sem áudio.</p>
+      </div>
+    </dialog>
+  </div>
+  <div class="about__copy section">
+    <p class="kicker">A oficina</p>
+    <h2 id="about-title">Na Freguesia<br> do Ó<span>.</span></h2>
+    <p>Em 2018, Leonel Dalmazzo fundou a Aryá Mecânica em São Paulo. Especialista em mecânica de alto desempenho, ele reúne mais de 15 anos de experiência com motocicletas.</p>
+    <p>Na bancada, cada ferramenta tem seu lugar. No atendimento, a equipe explica o que encontrou, mostra as etapas em vídeo e conversa com você sobre o que sua moto precisa.</p>
+    <a href="#contato" class="text-link">Conhecer a localização <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+  </div>
+</section>

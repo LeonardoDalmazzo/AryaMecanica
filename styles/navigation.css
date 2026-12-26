@@ -1,0 +1,86 @@
+.masthead { position: relative; background: var(--carbon); border-bottom: var(--line); padding-top: env(safe-area-inset-top); }
+.masthead.ready { position: sticky; top: 0; z-index: var(--layer-header); transition: box-shadow var(--transition); }
+.masthead.scrolled { box-shadow: var(--elevation); }
+.masthead__inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); gap: var(--s2); flex-wrap: wrap; }
+.brand { display: block; flex: none; width: calc(var(--bar) - var(--s2)); }
+.masthead .button { margin-left: auto; }
+.ready .masthead__inner { flex-wrap: nowrap; }
+@media (width < 23rem) {
+  .masthead .button { padding-inline: var(--s3); gap: var(--s1); font-size: var(--small); }
+}
+.toggle { border: 0; --icon: 1.65rem; }
+.toggle[aria-expanded="false"] [data-lucide="x"], .toggle[aria-expanded="true"] [data-lucide="menu"] { display: none; }
+#navigation { order: 1; width: 100%; display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--s4); }
+#navigation a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-size: var(--label);
+  font-weight: 700;
+}
+#navigation a[aria-current], #navigation a:hover, .footer a:hover { color: var(--accent); }
+@media (width < 64rem) and (scripting: enabled) {
+  .masthead:not(.ready) #navigation { display: none; }
+  .masthead:not(.ready) .button { margin-right: calc(var(--touch) + var(--s2)); }
+}
+@media (width < 64rem) {
+  .ready #navigation {
+    position: absolute;
+    inset: var(--header-height) 0 auto;
+    display: block;
+    padding: var(--s3) var(--gutter) max(var(--s6), env(safe-area-inset-bottom));
+    background: var(--panel);
+    box-shadow: var(--elevation);
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1rem);
+    transition: opacity var(--fast), transform var(--transition), visibility var(--transition);
+  }
+  .ready.menu-open #navigation {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    /* O primeiro link precisa aceitar foco já no início da abertura. */
+    transition-property: opacity, transform;
+  }
+  .ready #navigation a { min-height: 3.5rem; border-bottom: var(--line); font-size: var(--copy); }
+}
+@media (min-width: 64rem) {
+  .masthead__inner { flex-wrap: nowrap; }
+  .masthead .button { margin: 0; }
+  #navigation { order: 0; width: auto; gap: clamp(1rem, 2.35vw, 3rem); }
+  #navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+  #navigation a:is([aria-current], :hover)::after { transform: none; }
+  .toggle { display: none; }
+}
+.footer { padding-block: var(--block) max(var(--s6), env(safe-area-inset-bottom)); color: var(--secondary); font-size: var(--label); }
+.footer strong { color: var(--white); margin-bottom: var(--s3); }
+.footer__grid { display: grid; gap: var(--s8) var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer__grid > div { grid-column: 1 / -1; }
+.footer__identity { display: flex; align-items: center; gap: var(--s4); }
+.footer__identity p { max-width: 27ch; }
+.footer a:not(.brand) { display: flex; width: fit-content; align-items: center; gap: var(--s2); min-height: var(--touch); }
+.footer__base { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; margin-top: var(--s4); border-top: var(--line); padding-top: var(--s5); }
+.footer__networks { display: flex; flex-wrap: wrap; gap: 0 var(--s5); border-top: var(--line); padding-top: var(--s4); margin-top: var(--s6); }
+.footer__base small { font-size: var(--small); }
+.footer [data-lucide] { --icon: 1rem; }
+@media (min-width: 56rem) {
+  .footer__grid { grid-template-columns: 1.25fr .85fr 1.25fr 1fr; }
+  .footer__grid > div { grid-column: auto; }
+  .footer__identity { display: block; }
+  .footer__identity p { margin-top: var(--s4); }
+}

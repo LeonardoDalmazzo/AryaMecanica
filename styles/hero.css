@@ -1,0 +1,254 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  background: var(--canvas);
+}
+.hero__inner {
+  position: relative;
+  display: grid;
+  padding-top: clamp(2.25rem, 9vw, 4rem);
+  padding-bottom: var(--s5);
+  gap: var(--s6);
+}
+.hero__copy { align-self: center; z-index: 1; }
+.hero .kicker { font-size: clamp(.625rem, 2.7vw, .8125rem); letter-spacing: .155em; gap: var(--s3); }
+.hero h1 { margin-left: -.035em; }
+.hero .lead { text-wrap: balance; font-size: clamp(.9375rem, 1.4vw, 1.35rem); max-width: 41ch; margin-top: var(--s5); }
+.hero .actions { margin-top: var(--s6); gap: var(--s2); }
+.hero .button { gap: var(--s2); }
+.hero .button--outline { border-color: transparent; }
+.showcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.48;
+  touch-action: pan-y pinch-zoom;
+  width: 100%;
+  margin-top: var(--s3);
+  isolation: isolate;
+}
+.showcase::before, .showcase::after, .showcase__bike::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.showcase::before {
+  inset: -18% -25% -16%;
+  background: url("../assets/images/oficina-640.webp") center / cover no-repeat;
+  filter: grayscale(1) brightness(.67);
+  opacity: .68;
+  mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
+}
+.showcase::after {
+  inset: -16% -8% -12% 23%;
+  transform: skew(-24deg);
+  background:
+    linear-gradient(90deg, transparent 0 14%, var(--accent) 14% 17%, transparent 17% 20%, var(--accent) 20% 78%, transparent 78% 80%, var(--accent) 80% 81%, transparent 81%);
+  mask-image: linear-gradient(transparent, black 14% 66%, transparent 99%);
+}
+.showcase__panel {
+  position: absolute;
+  width: 98%;
+  isolation: isolate;
+  translate: var(--motorcycle-offset-x, 0%) calc(var(--anchor-y, 0%) + var(--motorcycle-offset-y, 0%));
+  scale: var(--motorcycle-scale, none);
+}
+.showcase__bike--ktm {
+  --motorcycle-offset-y: 1.5%;
+  --motorcycle-shadow-width: 102%;
+  --front-contact: 14% 94.5%;
+  --rear-contact: 76% 86%;
+}
+.showcase__bike--tmax {
+  --motorcycle-offset-y: 10.5%;
+  --motorcycle-shadow-angle: 0deg;
+  --motorcycle-shadow-opacity: .88;
+  --front-contact: 15.4% 91.3%;
+  --rear-contact: 84.2% 91.3%;
+}
+.showcase__panel img { width: 100%; }
+.showcase__bike::before {
+  --shadow-edge: calc((100% - var(--motorcycle-shadow-width, 108%)) / 2);
+  inset: 77% var(--shadow-edge) -7%;
+  opacity: var(--motorcycle-shadow-opacity, 1);
+  background: radial-gradient(ellipse at center, #000 22%, transparent 68%);
+  transform: skewY(var(--motorcycle-shadow-angle, -5deg));
+}
+.showcase__bike--ktm::after, .showcase__bike--tmax::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -5%; /* Espaço para a sombra além dos pneus. */
+  background:
+    radial-gradient(ellipse 13% 3% at var(--front-contact), black 20%, transparent),
+    radial-gradient(ellipse 13% 3% at var(--rear-contact), black 20%, transparent);
+}
+.showcase__bike img { filter: drop-shadow(0 .8rem .75rem rgb(0 0 0 / .65)); }
+@media (prefers-reduced-motion: no-preference) {
+  .showcase[data-navigated] .showcase__panel {
+    --bike-motion: var(--bike-duration) cubic-bezier(.32, 0, .18, 1);
+    transition: opacity var(--bike-motion), transform var(--bike-motion), display var(--bike-motion) allow-discrete;
+  }
+  .showcase__panel[hidden] {
+    opacity: 0;
+    transform: translateX(-2%) scale(.98);
+  }
+  @starting-style {
+    .showcase[data-navigated] .showcase__panel:not([hidden]) {
+      opacity: 0;
+      transform: translateX(2%) scale(.97);
+    }
+  }
+}
+.hero__rail {
+  position: relative;
+  z-index: 1;
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+.explore { font-size: .625rem; letter-spacing: .1em; min-height: var(--touch); gap: var(--s2); }
+.explore [data-lucide] { color: var(--accent); }
+.explore:hover { color: var(--accent); }
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+.count b { font-size: var(--copy); font-weight: 800; color: var(--white); }
+.meter { height: 2px; background: var(--metal); }
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hero__rail .icon-button { touch-action: manipulation; }
+.hero__rail .icon-button [data-lucide] { pointer-events: none; }
+.playback { --icon: 1.125rem; border-color: transparent; }
+.playback [data-lucide] { fill: currentColor; }
+.playback[data-playing] [data-lucide="play"],
+.playback:not([data-playing]) [data-lucide="pause"] { display: none; }
+@media (width < 35rem) {
+  .hero__rail .controls { gap: var(--s1); }
+  .count { position: relative; gap: var(--s1); padding-bottom: var(--s1); }
+  .count b::after { content: " /"; color: var(--muted); }
+  .meter { position: absolute; inset: auto 0 0; }
+}
+.strip {
+  background: var(--accent);
+  color: var(--on-accent);
+  overflow: clip;
+  padding-block: clamp(.9rem, 1.4vw, 1.6rem);
+}
+.strip__rail {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  font: 400 clamp(1.15rem, 1.65vw, 2rem)/1.2 var(--display);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  transform: translateX(-1rem);
+}
+.strip__group {
+  display: flex;
+  min-width: 100vw;
+  justify-content: space-around;
+  align-items: center;
+}
+.strip__rail span { display: flex; align-items: center; transform: skewX(var(--slant)); }
+.strip__rail span::before { margin: 0 2.7em; font-size: .56em; }
+@media (hover: hover) {
+  .hero .button--outline:hover { color: var(--carbon); background: var(--white); }
+}
+@media (width < 26rem) {
+  .hero .button { padding-inline: var(--s2); font-size: .75rem; gap: var(--s1); --icon: 1rem; }
+  .hero .actions { gap: var(--s1); }
+  .hero .button:first-child { padding-inline: var(--s3); }
+  .hero .button--outline { padding-right: 0; }
+}
+@media (width < 24rem) {
+  .explore { font-size: .58rem; letter-spacing: .05em; gap: var(--s1); }
+}
+@media (width < 23rem) {
+  .hero__rail { gap: var(--s1); }
+  .hero .button--outline [data-lucide] { display: none; }
+  .hero .button:first-child { padding-inline: var(--s2); }
+  .hero__rail .controls { gap: 0; }
+  .hero__rail [data-hero-next] { margin-left: var(--s1); }
+}
+@media (width < 22rem) {
+  .explore [data-lucide] { display: none; }
+}
+@media (min-width: 35rem) {
+  .hero .button--outline { border: var(--line-strong); }
+  .hero .actions { gap: var(--s4); }
+  .hero .button { gap: var(--s3); }
+  .explore { font-size: var(--small); gap: var(--s3); }
+  .count { gap: var(--s4); }
+  .meter { width: clamp(5rem, 7vw, 8rem); }
+}
+@media (min-width: 48rem) {
+  .hero__inner {
+    min-height: clamp(35rem, 49vw, 57rem);
+    grid-template-columns: 48% 52%;
+    grid-template-rows: 1fr auto;
+    gap: var(--s4) 0;
+    padding-block: clamp(3.25rem, 6vw, 7rem) clamp(1.625rem, 2.5vw, 3rem);
+  }
+  .hero__copy { padding-block: var(--s6); }
+  .hero .kicker { margin-bottom: var(--s8); }
+  .hero .lead { margin-top: var(--s8); }
+  .hero .actions { margin-top: var(--s10); }
+  .showcase { align-self: stretch; aspect-ratio: auto; margin: 0; }
+  .showcase::before {
+    inset: -30% -68% -36% -58%;
+    mask-image: linear-gradient(90deg, transparent 0%, black 52%, black), linear-gradient(black 35%, transparent 97%);
+    mask-composite: intersect;
+    background-image: url("../assets/images/oficina-1080.webp");
+    background-size: cover;
+    background-position: center;
+    opacity: .54;
+  }
+  .showcase::after {
+    inset: -40% -3% -33% 19%;
+    mask-image: linear-gradient(black 45%, transparent 86%);
+  }
+  .showcase__panel { width: 112%; right: -8%; top: 50%; --anchor-y: -51%; }
+  .hero__rail { grid-column: 1 / -1; }
+  .hero__rail .controls { gap: var(--s3); }
+  .explore { letter-spacing: var(--caps); }
+}
+@media (min-width: 48rem) and (width < 64rem) {
+  .hero .actions { max-width: 18rem; gap: var(--s2); }
+  .hero .button { width: 100%; }
+  .hero .lead { width: 90%; }
+}
+@media (min-width: 64rem) {
+  .hero__inner { min-height: clamp(44vw, 77svh, min(54vw, 62rem)); }
+  .hero .button { padding-inline: clamp(1rem, 1.65vw, 2.25rem); }
+  .showcase__bike img { filter: drop-shadow(0 1.2rem 1.125rem rgb(0 0 0 / .75)); }
+}
+@media (min-width: 120rem) {
+  .hero__inner { min-height: 61rem; }
+  .showcase::before { mask-image: radial-gradient(ellipse, black 10%, transparent 72%); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strip { view-timeline: --cross block; }
+    .strip__rail { animation: travel linear both; animation-timeline: --cross; }
+    @keyframes travel { to { transform: translateX(-15vw); } }
+  }
+}

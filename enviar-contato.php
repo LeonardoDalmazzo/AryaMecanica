@@ -31,7 +31,7 @@ function responder(int $status, bool $sucesso, string $mensagem): void
     }
 
     $resultado = $sucesso ? 'sucesso' : 'erro';
-    header("Location: index.html?contato={$resultado}#contato", true, 303);
+    header("Location: ./?contato={$resultado}#contato-{$resultado}", true, 303);
     exit;
 }
 
@@ -48,7 +48,7 @@ function campo(string $nome): string
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
-    responder(405, false, 'Metodo nao permitido.');
+    responder(405, false, 'Método não permitido.');
 }
 
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > LIMITE_REQUISICAO) {
@@ -62,7 +62,7 @@ if ($origin !== '') {
     $originHost = strtolower((string) parse_url($origin, PHP_URL_HOST));
 
     if ($originHost === '' || !hash_equals($host, $originHost)) {
-        responder(403, false, 'Origem da solicitacao nao permitida.');
+        responder(403, false, 'Origem da solicitação não permitida.');
     }
 }
 
@@ -95,19 +95,19 @@ $mensagem = campo('mensagem');
 $erros = [];
 
 if ($nome === '' || strlen($nome) > 80) {
-    $erros[] = 'Informe um nome valido.';
+    $erros[] = 'Informe um nome válido.';
 }
 
 if (strlen($sobrenome) > 80) {
-    $erros[] = 'O sobrenome informado e muito longo.';
+    $erros[] = 'O sobrenome informado é muito longo.';
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
-    $erros[] = 'Informe um email valido.';
+    $erros[] = 'Informe um e-mail válido.';
 }
 
 if (strlen($telefone) > 20) {
-    $erros[] = 'Informe um telefone valido.';
+    $erros[] = 'Informe um telefone válido.';
 }
 
 if (strlen($mensagem) < 10 || strlen($mensagem) > 2000) {
@@ -123,9 +123,9 @@ if (!preg_match('/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/', $host)) {
 }
 
 $nomeCompleto = trim($nome . ' ' . $sobrenome);
-$telefoneExibicao = $telefone !== '' ? $telefone : 'Nao informado';
+$telefoneExibicao = $telefone !== '' ? $telefone : 'Não informado';
 $corpo = implode("\r\n", [
-    'Novo contato recebido pelo site Arya Mecanica',
+    'Novo contato recebido pelo site ARYÁ MECÂNICA',
     '',
     "Nome: {$nomeCompleto}",
     "Email: {$email}",
@@ -135,7 +135,7 @@ $corpo = implode("\r\n", [
     $mensagem,
 ]);
 
-$assunto = '=?UTF-8?B?' . base64_encode('Novo contato pelo site - Arya Mecanica') . '?=';
+$assunto = '=?UTF-8?B?' . base64_encode('Novo contato pelo site - ARYÁ MECÂNICA') . '?=';
 $dominioRemetente = preg_replace('/^www\./', '', $host);
 $remetente = "site@{$dominioRemetente}";
 $cabecalhos = implode("\r\n", [
@@ -151,7 +151,7 @@ $enviado = @mail(EMAIL_DESTINO, $assunto, $corpo, $cabecalhos);
 
 if (!$enviado) {
     error_log('Falha ao enviar formulario de contato do site Arya Mecanica.');
-    responder(502, false, 'Nao foi possivel enviar agora. Tente novamente ou fale pelo WhatsApp.');
+    responder(502, false, 'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.');
 }
 
 responder(200, true, 'Mensagem enviada com sucesso. Entraremos em contato em breve.');

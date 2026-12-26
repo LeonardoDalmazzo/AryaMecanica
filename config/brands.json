@@ -1,0 +1,94 @@
+[
+  {
+    "id": "bmw",
+    "name": "BMW Motorrad",
+    "models": [
+      "R 1200 GS",
+      "R 1250 GS",
+      "R 1300 GS",
+      "F 800 GS",
+      "F 850 GS",
+      "F 900 GS",
+      "S 1000 RR"
+    ]
+  },
+  {
+    "id": "triumph",
+    "name": "Triumph",
+    "models": [
+      "Tiger 800",
+      "Tiger 900",
+      "Tiger 1200",
+      "Tiger Sport",
+      "Street Triple",
+      "Bonneville"
+    ]
+  },
+  {
+    "id": "ducati",
+    "name": "Ducati",
+    "models": [
+      "Multistrada",
+      "Monster",
+      "Panigale",
+      "Diavel",
+      "Scrambler"
+    ]
+  },
+  {
+    "id": "ktm",
+    "name": "KTM",
+    "models": [
+      "Duke",
+      "Adventure",
+      "Super Duke"
+    ]
+  },
+  {
+    "id": "honda",
+    "name": "Honda",
+    "models": [
+      "Africa Twin",
+      "CB 500X",
+      "NC 750X",
+      "CB 650R",
+      "CBR 650R",
+      "CB 1000R"
+    ]
+  },
+  {
+    "id": "yamaha",
+    "name": "Yamaha",
+    "models": [
+      "TMAX 530",
+      "MT-07",
+      "MT-09",
+      "Tracer",
+      "XJ6",
+      "Super Ténéré"
+    ]
+  },
+  {
+    "id": "kawasaki",
+    "name": "Kawasaki",
+    "models": [
+      "Ninja",
+      "Z650",
+      "Z900",
+      "Versys 650",
+      "Versys 1000",
+      "Vulcan S"
+    ]
+  },
+  {
+    "id": "suzuki",
+    "name": "Suzuki",
+    "models": [
+      "V-Strom",
+      "GSX-S",
+      "GSX-R",
+      "Hayabusa",
+      "Bandit"
+    ]
+  }
+]
