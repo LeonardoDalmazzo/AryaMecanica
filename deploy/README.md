@@ -46,6 +46,20 @@ Apos publicar, confira se `https://aryamecanica.com/robots.txt` e `https://aryam
 
 Ao adicionar ou remover paginas publicas, atualize o sitemap. Use URLs completas em HTTPS, sem ancoras (`#`) e sem incluir endpoints do formulario. O `robots.txt` permite o rastreamento do site e informa o endereco do sitemap; ele nao impede spam no formulario.
 
+### URLs canonicas e Search Console
+
+O endereco principal e `https://aryamecanica.com/`. Cada pagina declara sua propria URL canonica no HTML, alinhada ao sitemap. Os links para a home usam `/`, sem `index.html`.
+
+Publique tambem o `.htaccess` (arquivo oculto no gerenciador da hospedagem). Ele redireciona permanentemente HTTP, o dominio com `www` e pedidos explicitos de `/index.html` para as URLs preferidas, preservando os parametros da URL. O certificado SSL deve atender tanto `aryamecanica.com` quanto `www.aryamecanica.com`.
+
+Depois de publicar, verifique:
+
+- `/` e `/marcas.html` em HTTPS sem `www` retornam `200`, com uma unica tag `rel="canonical"` correspondente a cada pagina.
+- HTTP, HTTPS com `www` e `/index.html` retornam `301` para a URL preferida, sem loops. Teste tambem links com ancoras, como `/index.html#contato`.
+- `/robots.txt` e `/sitemap.xml` retornam `200`, e todas as paginas do sitemap existem na hospedagem.
+
+No Search Console, inspecione a URL afetada e confira a pagina canonica selecionada pelo Google e a data do ultimo rastreamento. Execute o teste ao vivo da URL principal, solicite sua indexacao e use `Validar correcao` no motivo de duplicacao, quando disponivel. A atualizacao do relatorio depende de novo rastreamento; as variantes podem continuar excluidas como `Pagina com redirecionamento`, o que e esperado.
+
 ## Requisitos da hospedagem
 
 - Confirme que o certificado SSL da HostGator esta ativo antes de publicar. O `.htaccess` redireciona todo acesso para HTTPS.

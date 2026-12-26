@@ -1,0 +1,25 @@
+{
+  "name": "ARYÁ MECÂNICA",
+  "url": "https://aryamecanica.com/",
+  "phone": "5511965300212",
+  "email": "aryamecanica@gmail.com",
+  "street": "Rua Marilândia, 82",
+  "district": "Freguesia do Ó",
+  "city": "São Paulo",
+  "state": "SP",
+  "zip": "02802-070",
+  "directions": "https://www.google.com/maps/dir/?api=1&destination=Rua+Maril%C3%A2ndia+82+S%C3%A3o+Paulo+SP",
+  "hours": "Segunda a sexta, das 9h às 18h",
+  "openingHours": "Mo-Fr 09:00-18:00",
+  "networks": {
+    "Instagram": "https://www.instagram.com/arya_mecanica/",
+    "Facebook": "https://www.facebook.com/aryamecanica/",
+    "YouTube": "https://www.youtube.com/@aryamecanicaexcelenciaemme1202"
+  },
+  "messages": {
+    "schedule": "Olá! Conheci a Aryá Mecânica pelo site e gostaria de agendar um atendimento para minha moto.",
+    "question": "Olá! Conheci a Aryá Mecânica pelo site e gostaria de tirar uma dúvida sobre minha moto.",
+    "service": "Olá! Conheci a Aryá Mecânica pelo site e gostaria de saber mais sobre {name}.",
+    "model": "Olá! Vim pela página de marcas da Aryá Mecânica e gostaria de consultar a manutenção da minha {name}."
+  }
+}

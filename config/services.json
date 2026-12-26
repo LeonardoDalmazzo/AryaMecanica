@@ -1,0 +1,51 @@
+[
+  {
+    "id": "revisao",
+    "name": "Revisão preventiva",
+    "text": "Vai viajar ou chegou a hora da revisão? Informe o modelo, a quilometragem e quando foi a última manutenção. A equipe avalia o que precisa ser verificado na sua moto.",
+    "photo": "fluido",
+    "caption": "Teste do fluido de freio"
+  },
+  {
+    "id": "diagnostico",
+    "name": "Diagnóstico eletrônico",
+    "text": "Acendeu uma luz no painel? Conte em que situação o aviso apareceu. Conforme o modelo e a falha, usamos o scanner Texa TXB para investigar a causa.",
+    "photo": "manutencao",
+    "caption": "Motocicleta em avaliação na bancada"
+  },
+  {
+    "id": "corretiva",
+    "name": "Manutenção corretiva",
+    "text": "Ruído novo, falha na partida ou mudança no desempenho? Descreva o que percebeu e em que momento acontece para conversarmos sobre a avaliação e o reparo.",
+    "photo": "motor",
+    "caption": "Detalhe do conjunto mecânico"
+  },
+  {
+    "id": "oleo",
+    "name": "Troca de óleo",
+    "text": "Para consultar a troca de óleo, mande o modelo, o ano e a quilometragem. Se souber, indique também qual óleo foi usado na última troca.",
+    "photo": "bancada",
+    "caption": "Bancada de trabalho da Aryá"
+  },
+  {
+    "id": "scooters",
+    "name": "Manutenção de scooters",
+    "text": "Fazemos revisão e manutenção de scooters, incluindo a Yamaha TMAX. Consulte a disponibilidade para o seu modelo e envie o histórico dos últimos serviços.",
+    "photo": "oficina",
+    "caption": "Scooters nos elevadores da oficina"
+  },
+  {
+    "id": "acessorios",
+    "name": "Instalação de acessórios",
+    "text": "Instalamos acessórios de estética e desempenho. Diga qual peça deseja instalar e em qual moto para confirmar a compatibilidade com a equipe.",
+    "photo": "triumph",
+    "caption": "Triumph no elevador"
+  },
+  {
+    "id": "restauracao",
+    "name": "Restauração e recuperação",
+    "text": "Restauramos peças oxidadas e recuperamos motos acidentadas. Conte o que aconteceu e quais partes foram afetadas para combinar a avaliação.",
+    "photo": "detalhe",
+    "caption": "Inspeção de peças em detalhe"
+  }
+]

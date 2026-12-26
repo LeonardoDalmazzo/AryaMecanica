@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 720" width="1200" height="720" fill="none" stroke="#e6e8e9" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <title>Yamaha TMAX em perfil esquerdo</title>
+  <desc>Estudo vetorial da maxi scooter com para-brisa alto, banco em dois níveis, chassi, rodas e freios.</desc>
+  <defs>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path d="M0 0V8" stroke="#899097" stroke-width="1.8"/>
+    </pattern>
+    <g id="spoke">
+      <path d="M-9 -17Q-22 -68 -47 -103L-36 -107L-6 -56L13 -112L22 -110Q7 -56 9 -18Z" fill="#26292b"/>
+      <path d="M-38 -102L-6 -48L16 -106M-6 -48L0 -23" stroke="#868b91" stroke-width="1.3"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#spoke"/>
+      <use xlink:href="#spoke" transform="rotate(72)"/>
+    </g>
+    <g id="wheel">
+      <circle r="158" fill="#0e1011" fill-opacity=".94" stroke-width="3"/>
+      <g stroke="#888e95" stroke-width="1.6">
+        <circle r="151" stroke-dasharray="1 7"/>
+        <circle r="147"/><circle r="138" stroke-dasharray="28 3 3 4"/>
+        <circle r="131"/><circle r="126"/>
+      </g>
+      <circle r="121" stroke-width="3.6"/>
+      <circle r="115"/>
+      <circle r="133" stroke="#ff7525" stroke-width="3" stroke-dasharray="78 340" transform="rotate(11)"/>
+      <use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(144)"/><use xlink:href="#spoke" transform="rotate(288)"/>
+      <circle r="29" fill="#151719"/><circle r="19"/><circle r="12"/>
+    </g>
+    <g id="disc">
+      <circle r="88" fill="#171a1d" fill-opacity=".78"/><circle r="83" stroke="#a4adb5"/>
+      <circle r="78" stroke-width="4" stroke-dasharray=".6 10"/>
+      <circle r="72" stroke-width="3" stroke-dasharray=".6 9" transform="rotate(5)"/>
+      <circle r="66"/>
+      <circle r="56" stroke-width="9" stroke-dasharray="20 15.2" stroke="#80888e"/>
+      <circle r="37" stroke-width="8" stroke-dasharray="2.3 4.16"/>
+      <circle r="24" fill="#101214"/><circle r="12"/><circle r="6"/>
+    </g>
+  </defs>
+  <!-- Rodas, transmissão e suspensão -->
+  <use xlink:href="#wheel" x="1010" y="532"/>
+  <use xlink:href="#disc" transform="translate(1010 532) scale(.88)"/>
+  <use xlink:href="#wheel" x="185" y="532"/>
+  <use xlink:href="#disc" x="185" y="532"/>
+  <path d="M763 452L887 379L923 382L894 413L824 481Z" fill="#111416"/>
+  <path d="M806 473L908 385M816 468L909 396M832 422l28 18m-19-25 28 18m-18-26 27 18m-18-26 26 18m-17-25 26 17" stroke-width="3"/>
+  <path d="M771 495L993 480Q1075 478 1071 538Q1068 598 995 595L748 603Z" fill="#101214"/>
+  <path d="M767 505L1004 488A45 45 0 1 1 1008 584L757 590M817 497L925 443L991 443L1022 472L959 470L925 489" stroke="#979da1"/>
+  <circle cx="1010" cy="533" r="46" stroke-dasharray="3 5"/>
+  <path d="M805 501L966 521L993 504L1043 512L1040 549L1009 562L969 551L797 565Z" fill="#1c2023"/>
+  <path d="M825 517L958 534L823 550ZM975 524H1031V544H975Z"/>
+  <circle cx="1008" cy="534" r="14" fill="#101214"/><circle cx="1008" cy="534" r="7"/>
+  <path d="M925 375Q1028 329 1112 396L1051 374L957 386L907 421L877 411Z" fill="#16191b"/>
+  <path d="M274 302L299 316L202 545L166 542Z" fill="#232628"/>
+  <path d="M278 323L180 538M291 324L196 536M215 447L242 460M207 465L234 477" stroke-width="3"/>
+  <path d="M47 441Q126 306 316 392L302 429L269 451L229 439L208 408Q122 381 47 441Z" fill="#141618"/>
+  <path d="M56 432Q133 343 302 400L248 410L223 393L122 399M130 386Q225 353 277 399" stroke="#8d949b"/>
+  <path d="M240 454L266 465L281 504L260 522L234 517L223 487Z" fill="#1b1e20"/>
+  <path d="M237 468L250 476L260 502L244 506Z" stroke="#ff7623" stroke-width="3"/>
+  <circle cx="185" cy="532" r="17" fill="#151719"/><circle cx="185" cy="532" r="9"/>
+  <!-- Quadro, motor e apoio -->
+  <path d="M308 329L481 374L614 367L809 331L895 397L839 509L796 592L706 632L457 626L393 600Z" fill="#141619"/>
+  <path d="M325 367L438 579L495 601H668L735 574L823 413M360 413L407 411L479 541L595 550" stroke="#9fa7ad"/>
+  <path d="M631 589L688 501L762 457L804 468L856 506L843 570L778 606L706 620Z" fill="#171a1d"/>
+  <g stroke="#afb5bb">
+    <circle cx="765" cy="542" r="65"/><circle cx="765" cy="542" r="56" stroke-dasharray="7 5"/>
+    <circle cx="765" cy="542" r="46"/><circle cx="765" cy="542" r="41"/>
+    <path d="M740 534L792 534L785 550L735 550ZM840 480L856 492L868 463L894 445L838 445Z"/>
+    <path d="M703 606L743 625L796 619L836 595M710 612L703 651L665 670L697 663L722 620M553 605L526 650H497L532 657L570 611"/>
+  </g>
+  <!-- Bolha, guidão e retrovisores -->
+  <path d="M155 229Q214 143 298 43L336 17Q359 11 387 26L339 151L328 213Z" fill="#171b20" fill-opacity=".74"/>
+  <path d="M167 226Q252 103 337 25Q358 19 379 30L332 155M203 173L338 154M232 132L351 121M268 87L367 79M320 40L380 40M305 46Q297 78 246 182M362 26L293 195" stroke="#9da7af" stroke-width="1.6"/>
+  <path d="M243 200L307 137L358 147L384 222L353 235Z" fill="#17191c"/>
+  <path d="M304 160L317 149L349 155L366 201M320 198L378 169L440 159L449 175L398 190L356 225" fill="#16191c"/>
+  <path d="M384 176L415 154L437 159L449 182L416 191Z" fill="#151719"/>
+  <path d="M423 159L490 170L490 182L431 181Z" fill="#181b1e"/>
+  <path d="M453 165L449 180M461 166L457 181M469 167L465 181M477 169L473 182M486 170L482 182M419 185Q465 204 487 193"/>
+  <path d="M266 211L222 152L179 142L184 134L233 143L285 202M318 190L336 119L372 97L378 101L346 127L333 191" fill="#1b1e21"/>
+  <path d="M203 149L180 150Q134 143 123 109Q167 99 202 122L217 139Z" fill="#15181a"/>
+  <path d="M130 114Q171 117 208 142L167 140Z" stroke="#90979e"/>
+  <path d="M364 105L370 82L425 70L432 78L408 101L376 111Z" fill="#16191d"/>
+  <!-- Rabeta, lanterna e alça do passageiro -->
+  <path d="M892 239L1029 173L1099 171L1077 194L1010 207L942 256Z" fill="#1b1d20"/>
+  <path d="M940 230L1034 184L1075 180L1018 196L975 230"/>
+  <path d="M898 288L1090 199L1139 217L1110 253L1041 287L1114 337L1163 364L1178 424L1157 427L1141 379L1031 323L911 358Z" fill="#101214"/>
+  <path d="M1043 287L1095 289L1096 300L1064 303Z" fill="#151719"/>
+  <path d="M1032 258L1110 232L1082 253L1043 268ZM1101 345L1152 370L1158 384M1095 288L1132 293L1119 305L1096 300Z" stroke="#ff7726" stroke-width="3"/>
+  <path d="M986 296L1040 312L1098 344M1112 353L1155 365M1163 374L1173 413" stroke="#929aa0"/>
+  <!-- Banco duplo e túnel central -->
+  <path d="M434 302Q488 273 551 303L644 320L770 277L897 260L1048 222L1105 216L1042 276Q966 308 920 371L836 419L725 459L663 534L524 551L478 481L516 418L471 365Z" fill="#1b1d1f"/>
+  <path d="M525 304Q540 276 591 290Q673 309 730 283L757 238Q768 222 801 224L877 226Q932 191 1016 199L1046 218L1028 236Q913 247 803 295Q708 341 563 329Z" fill="#121518"/>
+  <path d="M538 304Q666 342 743 294L777 240L880 242Q967 209 1037 220M755 241L778 241L805 287M554 319Q663 348 769 293L917 243" stroke="#979fa6" stroke-width="1.8"/>
+  <path d="M727 284L751 291L793 293L857 270M781 227L798 237M877 226L898 234"/>
+  <path d="M548 340L753 365Q874 282 1089 232L981 289L842 407L709 445L596 438L532 397Z" fill="#111316"/>
+  <path d="M842 358L920 298L1010 268L911 347L829 390Z" fill="url(#mesh)"/>
+  <path d="M448 315L524 306L640 365L785 355L710 413L632 476L591 528L461 546L450 504L512 423Z" fill="#1a1d20"/>
+  <path d="M479 348L559 378L672 394L538 475L487 496L522 421ZM546 330L648 353L759 340L936 269L775 360L634 371Z"/>
+  <path d="M539 390L626 401L533 454L490 491M526 427L602 416M575 397L556 443M608 360L647 396M699 376L688 426M740 365L730 419M800 336L781 415M868 305L841 386M929 278L903 331M980 254L969 294" stroke="#89939b" stroke-width="1.6"/>
+  <path d="M564 351L647 375L755 366L694 385L637 388Z" fill="#ff731d" stroke="none"/>
+  <path d="M493 535L597 519L718 426L913 353L852 431L754 453L671 537L633 556L514 566Z" fill="#25282b"/>
+  <path d="M617 528L734 438L863 395L820 429L750 442L660 527Z" fill="url(#mesh)"/>
+  <path d="M814 423L879 391L900 390L850 423L816 432Z" fill="#bbc0c3"/>
+  <!-- Escudo frontal, faróis e plataforma -->
+  <path d="M114 287L178 207L258 168L326 180L389 213L510 324L530 396L463 478L480 526L554 546L655 542L602 611L451 603L406 577L342 425L300 349L186 346L139 325Z" fill="#191c20" stroke-width="3.5"/>
+  <path d="M124 281L207 224L256 193L305 191L250 221L197 279L139 308ZM194 211L244 185L262 183M153 280L211 234L167 286"/>
+  <path d="M139 300L203 273L239 225L324 198L292 257L240 301L177 319Z" fill="#101316"/>
+  <path d="M152 302L207 281L266 237L311 209L264 278L223 297L182 308Z" fill="url(#mesh)"/>
+  <path d="M177 307L236 281L282 238L244 293L208 302Z" fill="#f2f3f4"/>
+  <path d="M130 293L139 318L163 326L187 325L146 313M284 268L360 220L393 220L349 262L313 274" stroke="#ff7927" stroke-width="4"/>
+  <path d="M191 333L308 284L376 259L480 322L422 321L316 344L245 337ZM320 201L364 215L313 244Z"/>
+  <path d="M338 282L373 267L435 306L385 295L347 311ZM331 345L406 332L481 338L449 354L402 402L361 397Z" fill="url(#mesh)"/>
+  <path d="M297 344L403 323L483 326L440 347L366 382L422 490L470 532L564 552L644 549L603 584L464 577L417 554L324 373Z"/>
+  <path d="M476 331L511 358L519 393L449 479L417 414Z" fill="#111417"/>
+  <path d="M385 405L428 386L414 421L457 508L428 494Z" stroke="#b0b4b7"/>
+  <path d="M337 361L370 349L431 329M352 384L370 380M364 411L393 402M377 440L402 424M390 471L415 445M402 501L425 479M417 537L439 509M457 572L464 538M507 579L511 547M563 582L566 554M608 580L610 552" stroke="#899198" stroke-width="1.6"/>
+  <path d="M423 558L472 583L608 591L581 603L461 593Z" fill="#ff7017" stroke="none"/>
+  <path d="M489 532L621 520L699 505L664 542L573 554Z" fill="#121518"/>
+  <path d="M525 534L667 521M543 540L651 532M580 547L630 541" stroke="#8e969e"/>
+  <g stroke="#c4c9cd" stroke-width="1.8">
+    <circle cx="328" cy="316" r="11"/><circle cx="328" cy="316" r="7"/>
+    <circle cx="466" cy="361" r="5"/><circle cx="498" cy="395" r="4"/>
+    <circle cx="692" cy="470" r="5"/><circle cx="833" cy="364" r="5"/>
+    <circle cx="647" cy="564" r="4"/><circle cx="224" cy="207" r="4"/>
+  </g>
+</svg>

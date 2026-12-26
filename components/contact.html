@@ -1,0 +1,47 @@
+<section class="section contact" id="contato" aria-labelledby="location-title">
+  <div class="shell split" id="agendamento">
+    <div>
+      <p class="kicker">Contato e localização</p>
+      <h2 id="location-title">Vamos falar<br> da sua moto?</h2>
+      <p>Envie o modelo, o ano e a quilometragem. Conte o que você percebeu na moto ou qual serviço quer agendar.</p>
+      <a class="button button--dark" href="$schedule" data-schedule data-cta-label="Agendar pelo WhatsApp">
+        <i data-lucide="message-circle" aria-hidden="true"></i>Agendar pelo WhatsApp
+      </a>
+    </div>
+    <div>
+      <address class="contact__info">
+        <div><i data-lucide="map-pin" aria-hidden="true"></i>
+          <div><strong>$street</strong><br>$district, $city – $state · CEP $zip<br>
+            <a href="$directions" class="text-link" target="_blank" rel="noopener noreferrer" data-cta-label="Traçar rota">Traçar rota <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div><i data-lucide="clock-3" aria-hidden="true"></i><span>$hours</span></div>
+        <div><i data-lucide="phone" aria-hidden="true"></i><a href="tel:+$phone">$formatted</a></div>
+        <div><i data-lucide="mail" aria-hidden="true"></i><a href="mailto:$email">$email</a></div>
+      </address>
+      <div class="networks" data-placement="social">
+$networks
+      </div>
+    </div>
+  </div>
+  <div class="shell">
+    <noscript>
+      <p class="receipt" id="contato-sucesso">Mensagem enviada com sucesso.</p>
+      <p class="receipt" id="contato-erro">Não foi possível enviar. Confira os campos ou fale com a equipe pelo WhatsApp.</p>
+    </noscript>
+    <details class="write">
+      <summary>Prefere enviar uma mensagem por e-mail? $expand</summary>
+      <form action="enviar-contato.php" method="post" accept-charset="UTF-8" data-contact-form>
+        <label>Nome *<input name="nome" autocomplete="given-name" maxlength="80" required></label>
+        <label>Sobrenome<input name="sobrenome" autocomplete="family-name" maxlength="80"></label>
+        <label>E-mail *<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Telefone<input type="tel" name="telefone" autocomplete="tel" maxlength="20"></label>
+        <label class="span-all">Mensagem *<textarea name="mensagem" rows="4" minlength="10" maxlength="2000" required></textarea></label>
+        <label hidden>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="span-all">* Campos obrigatórios. Seus dados serão usados somente para responder a esta solicitação.</p>
+        <p class="span-all" role="status" data-form-status></p>
+        <button class="button button--dark" type="submit">Enviar mensagem <i data-lucide="send" aria-hidden="true"></i></button>
+      </form>
+    </details>
+  </div>
+</section>

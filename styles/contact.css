@@ -1,0 +1,61 @@
+.faq .text-link { margin-top: var(--s5); }
+.contact {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding-bottom: var(--s8);
+}
+.contact .kicker::before, .contact .text-link { color: inherit; }
+.contact :focus-visible { outline-color: var(--carbon); }
+.contact h2 + p { max-width: 40ch; margin-block: var(--s6); }
+.contact__info { display: grid; gap: var(--s5); }
+.contact__info > div { display: flex; gap: var(--s4); align-items: flex-start; font-weight: 650; }
+.contact__info > div > [data-lucide] { margin-top: var(--s1); --icon: 1.45rem; }
+.contact__info strong { font-size: var(--subhead); line-height: 1.2; display: inline-block; margin-bottom: var(--s2); }
+.contact__info a, .networks a { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--touch); }
+.contact__info a:not(.text-link) { margin-block: calc(-1 * var(--s2)); }
+.contact__info a:hover, .contact .text-link, .networks a:hover { text-decoration: underline; text-underline-offset: var(--s1); }
+.networks {
+  display: flex;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+  flex-wrap: wrap;
+  border-top: var(--line-inverse);
+  margin-top: var(--s8);
+  padding-top: var(--s4);
+  font-size: var(--label);
+  font-weight: 800;
+  --icon: 1.1rem;
+}
+.receipt:not(:target) { display: none; }
+.receipt:target { padding: var(--s4); color: var(--white); background: var(--carbon); }
+.write { border-top: var(--line-inverse); margin-top: var(--gap); }
+.write form {
+  display: grid;
+  gap: var(--s4);
+  max-width: 55rem;
+  font-weight: 700;
+  font-size: var(--label);
+  padding-block: var(--s4);
+}
+.write label { display: grid; gap: var(--s1); }
+.write :is(input, textarea) {
+  width: 100%;
+  padding: var(--s3);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--ice);
+  color: var(--carbon);
+  font-size: var(--copy);
+  resize: vertical;
+  color-scheme: light;
+}
+.write .button { justify-self: start; }
+.write [role="status"]:empty { position: absolute; }
+.write [role="status"]:not(:empty) { padding: var(--s3); background: var(--carbon); color: var(--white); }
+.write .is-error { border-left: var(--s2) solid var(--white); }
+@media (min-width: 40rem) {
+  .write form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 56rem) {
+  .contact .split { grid-template-columns: 1.2fr 1fr; }
+}

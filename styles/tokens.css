@@ -1,0 +1,79 @@
+:root {
+  color-scheme: dark;
+  --carbon: #090909;
+  --graphite: #121212;
+  --iron: #1c1c1c;
+  --metal: #343434;
+  --steel: #a3a3a3;
+  --silver: #c6c6c6;
+  --ice: #f5f5f5;
+  --white: #fff;
+  --racing: #ff650b;
+  --orange: #ff7b27;
+
+  --canvas: var(--carbon);
+  --panel: var(--graphite);
+  --raised: var(--iron);
+  --ink: var(--ice);
+  --secondary: var(--silver);
+  --muted: var(--steel);
+  --accent: var(--racing);
+  --highlight: var(--orange);
+  --on-accent: var(--carbon);
+  --line: 1px solid var(--metal);
+  --line-inverse: 1px solid rgb(9 9 9 / .34);
+  --line-strong: 1px solid rgb(255 255 255 / .42);
+  --radius: .25rem;
+  --circle: 50%;
+  --elevation: 0 1rem 2rem rgb(0 0 0 / .22);
+  --scrim: rgb(0 0 0 / .9);
+  --layer-header: 10;
+  --layer-skip: 20;
+
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Manrope", "Segoe UI", sans-serif;
+  --small: clamp(.75rem, .7rem + .17vw, .875rem);
+  --label: clamp(.82rem, .72rem + .2vw, 1rem);
+  --copy: clamp(1rem, .92rem + .2vw, 1.1875rem);
+  --lead: clamp(1rem, .84rem + .43vw, 1.375rem);
+  --subhead: clamp(1.25rem, 1rem + .85vw, 2rem);
+  --title: clamp(2.65rem, 8.85vw, 5rem);
+  --headline: clamp(2.875rem, 15.1vw, 6.5rem);
+  --leading: 1.62;
+  --tight: 1.04;
+  --caps: .16em;
+  --slant: -7deg;
+
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.25rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s10: 2.5rem;
+  --s12: 3rem;
+  --s16: 4rem;
+  --s20: 5rem;
+  --block: clamp(4rem, 7.8vw, 9rem);
+  --gap: clamp(2rem, 5.75vw, 7rem);
+  --gutter: max(5.6vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --container: 102rem;
+  --text-width: 54ch;
+  --bar: clamp(4.5rem, 6.7vw, 6.75rem);
+  --header-height: calc(var(--bar) + env(safe-area-inset-top));
+  --touch: 2.75rem;
+  --button: clamp(3.125rem, 4vw, 4rem);
+  --icon: 1.25rem;
+  --stroke: 1.9;
+  --fast: 160ms ease;
+  --ease-out: cubic-bezier(.22, .75, .26, 1);
+  --transition: 320ms var(--ease-out);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --title: clamp(3rem, 5.15vw, 6.25rem);
+    --headline: clamp(3.45rem, 7.26vw, 8.375rem);
+  }
+}
